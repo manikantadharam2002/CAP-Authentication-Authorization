@@ -1,0 +1,62 @@
+@server=http://localhost:4004
+@username=admin
+
+@password=
+
+### Employees
+# @name Employees_GET
+GET {{server}}/odata/v4/employee/Employees
+Authorization: Basic {{username}}:{{password}}
+
+
+### Employees
+# @name Employees_POST
+POST {{server}}/odata/v4/employee/Employees
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  
+  "employeeName": "Mk",
+  "email": "mk@gmail.com",
+  "salary": 222222,
+  "department": "IT"
+  
+}
+
+
+### Employees
+# @name Employees_PATCH
+PATCH {{server}}/odata/v4/employee/Employees(e1e552a4-ebf3-4223-82ec-fb8bd6754232)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  
+  "salary": 333333
+ 
+}
+
+
+### Employees
+# @name Employees_DELETE
+DELETE {{server}}/odata/v4/employee/Employees(11111111-1111-1111-1111-111111111111)
+
+
+Authorization: Basic {{username}}:{{password}}
+
+
+### approveEmployee
+# @name approveEmployee_POST
+POST {{server}}/odata/v4/employee/approveEmployee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "26588428-449d-4c66-b4b6-878c8573cdf3"
+}
+
+
+### calculateBonus
+GET {{server}}/odata/v4/employee/calculateBonus(salary=50000)
+Authorization: Basic {{username}}:{{password}}

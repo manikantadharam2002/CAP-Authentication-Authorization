@@ -1,0 +1,43 @@
+{
+ "xsappname": "EmployeeSecurityDemo",
+ "tenant-mode": "dedicated",
+ "scopes": [
+  {
+   "name": "$XSAPPNAME.Admin",
+   "description": "Administrator Scope"
+  },
+  {
+   "name": "$XSAPPNAME.Manager",
+   "description": "Manager Scope"
+  },
+  {
+   "name": "$XSAPPNAME.Employee",
+   "description": "Employee Scope"
+  }
+ ],
+ "attributes": [],
+ "role-templates": [
+  {
+   "name": "Admin",
+   "description": "Administrator Role",
+   "scope-references": [
+    "$XSAPPNAME.Admin"
+   ]
+  },
+  {
+   "name": "Manager",
+   "description": "Manager Role",
+   "scope-references": [
+    "$XSAPPNAME.Manager"
+   ]
+  },
+  {
+   "name": "Employee",
+   "description": "Employee Role",
+   "scope-references": [
+    "$XSAPPNAME.Employee"
+   ]
+  }
+ ],
+ "authorities-inheritance": false
+}

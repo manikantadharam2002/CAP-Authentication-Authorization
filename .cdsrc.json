@@ -1,0 +1,31 @@
+{
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+
+          "alice": {
+            "roles": ["Employee"],
+            "attr": {
+              "email": "ram@gmail.com",
+              "department": "IT"
+            }
+          },
+
+          "bob": {
+            "roles": ["Manager"],
+            "attr": {
+              "department": "IT"
+            }
+          },
+
+          "admin": {
+            "roles": ["Admin"]
+          }
+
+        }
+      }
+    }
+  }
+}
