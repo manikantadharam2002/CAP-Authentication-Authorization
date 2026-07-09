@@ -27,7 +27,7 @@ Authorization: Basic {{username}}:{{password}}
 
 ### Employees
 # @name Employees_PATCH
-PATCH {{server}}/odata/v4/employee/Employees(e1e552a4-ebf3-4223-82ec-fb8bd6754232)
+PATCH {{server}}/odata/v4/employee/Employees(d883c47d-1b78-4656-95d7-446dc45898fd)
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
 

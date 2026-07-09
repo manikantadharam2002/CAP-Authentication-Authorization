@@ -8,12 +8,21 @@
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.4",
-    "@sap/cds-dk": "^9"
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.17.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.49"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-employee-ui": "cds watch --open employeeui/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy EmployeeSecurityDemo --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "watch-empuidemo": "cds watch --open empuidemo/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employeeui": "cds watch --open employeeui/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
-   "private": true,
+  "private": true,
   "cds": {
     "requires": {
       "auth": {
@@ -40,5 +49,13 @@
         "auth": "xsuaa"
       }
     }
-  }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/employee-ui",
+    "app/empuidemo",
+    "app/employeeui"
+  ]
 }
